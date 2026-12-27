@@ -10,7 +10,9 @@
     />
     <meta property="og:title" content="Miru watches the game. Your stream keeps score." />
     <meta property="og:description" content="Free live overlays for Mobile Legends broadcasts." />
-    <meta property="og:image" content="img/share.jpg" />
+    <meta property="og:image" content="https://miru-eight-jet.vercel.app/img/share.jpg" />
+    <meta property="og:url" content="https://miru-eight-jet.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f5b400" />
     <link rel="icon" href="img/miru-icon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/bebas-neue.otf" as="font" type="font/otf" crossorigin />
@@ -48,25 +50,27 @@
         <div class="stage">
           <div class="scene">
             <img
-              src="img/match.webp"
+              src="img/hero-game.webp"
               width="1920"
-              height="1080"
+              height="1200"
               fetchpriority="high"
-              alt="A Mobile Legends match in spectator view: 6 kills to 25, 13 minutes 34 seconds in."
+              alt="A team fight in Mobile Legends, in spectator view, with the game's own small numbers."
             />
-            <svg class="boxes" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <canvas id="game" width="1440" height="900" aria-hidden="true"></canvas>
+            <svg class="boxes" viewBox="0 0 1920 1200" aria-hidden="true"></svg>
           </div>
           <div class="after">
             <div class="scene">
-              <img src="img/match.webp" width="1920" height="1080" alt="" />
               <img
-                src="img/overlay.webp"
+                src="img/hero-stream.webp"
                 width="1920"
-                height="1080"
-                alt="The same moment with Miru's overlay: the scoreboard, all ten players and two player cards show the same numbers."
+                height="1200"
+                alt="The same fight on stream with Miru's overlay: score, clock, gold, and health and K/D/A for all ten players."
               />
+              <canvas id="stream" width="1440" height="900" aria-hidden="true"></canvas>
             </div>
           </div>
+          <video id="clip" src="img/hero.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <input
             class="seam"
             type="range"
@@ -81,9 +85,10 @@
           <span>Your game</span>
           <span>Your stream</span>
           <p>
-            One real match screen. Miru's model read every number you see on the right. The teams are
-            made up. Drag the bar to compare.
+            We ran a recording of a real match through Miru. The gold tags are its reads. The overlay
+            follows them, and nobody typed a number. Team and player names are made up.
           </p>
+          <button class="text-link" id="play" hidden>Pause the video</button>
         </figcaption>
       </figure>
     </header>

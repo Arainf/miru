@@ -13,7 +13,8 @@ The page is served by Vercel from the `main` branch: every push updates it. The 
 
 ## What is real
 
-- The match screen is a real capture. The numbers on the stream side are what Miru Focus read on it.
+- The video at the top is a real recording (18 December 2026). Miru Focus read it 10 times a second, the app's own rules chose what to trust, and the app's own overlay drew the result. `clip.js` holds those reads. Three heroes were not recognised by themselves and were named by hand, as you would in the app. The recording is 16:10, so the two player cards sit a little lower than on a 16:9 stream.
+- The match screen under "Point at a number" is a real capture too.
 - Miru Focus and the checks run the app's own code.
 - All teams, players and matches are invented. The overlay screens were drawn by the app with those teams.
 - Heroes and game art belong to Moonton. Ask or replace them before using the page commercially.

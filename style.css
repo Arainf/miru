@@ -223,9 +223,9 @@ h1 span:last-child {
 }
 .stage {
   --s: 50%;
-  --k: 4.96%; /* half the picture's height x tan 10°, as a share of its width */
+  --k: 5.51%; /* half the picture's height x tan 10°, as a share of its width */
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   background: var(--char);
 }
 /* The pink half and the ink bar, slanted around the middle of the picture. */
@@ -258,6 +258,7 @@ h1 span:last-child {
   overflow: hidden;
 }
 .scene img,
+.scene canvas,
 .boxes {
   position: absolute;
   inset: 0;
@@ -276,6 +277,29 @@ h1 span:last-child {
     transform: scale(2.4);
   }
 }
+.boxes text {
+  font: 30px 'Bebas Neue', sans-serif;
+  fill: var(--ink);
+}
+.boxes rect {
+  fill: var(--gold);
+}
+/* A tag jumps when Miru accepts a new number. */
+.boxes g.new {
+  animation: tag 450ms var(--out);
+}
+@keyframes tag {
+  from {
+    transform: translateY(-12px);
+  }
+}
+#clip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 .boxes path {
   transform-box: fill-box;
   transform-origin: center;
@@ -292,6 +316,9 @@ h1 span:last-child {
   /* Opens in lines from the top down, as the logo is drawn. */
   mask-image: repeating-linear-gradient(#000 0 calc(var(--open) / 12), transparent 0 calc(100% / 12));
   animation: open 900ms 900ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.after.again {
+  animation: lines 700ms cubic-bezier(0.3, 0, 0.3, 1);
 }
 @keyframes open {
   from {
@@ -353,6 +380,10 @@ figcaption span + span {
 }
 figcaption p {
   max-width: min(34em, 86%);
+}
+figcaption .text-link {
+  justify-self: end;
+  align-self: start;
 }
 
 /* --- shared */
@@ -862,7 +893,7 @@ footer p {
     inset: 0 auto auto -78%;
     width: 256%;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
   }
   .stage > .scene {
     clip-path: none;
@@ -877,6 +908,9 @@ footer p {
   figcaption p {
     max-width: 34em;
     grid-column: 1 / -1;
+  }
+  figcaption .text-link {
+    justify-self: start;
   }
   .steps {
     grid-template-columns: 1fr 1fr;

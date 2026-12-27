@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = import.meta.dirname;
 const PORT = Number(process.argv[2] ?? 4600);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.wasm': 'application/wasm', '.otf': 'font/otf', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.otf': 'font/otf', '.woff2': 'font/woff2' };
 http
   .createServer((req, res) => {
     let name;

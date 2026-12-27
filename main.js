@@ -1,14 +1,90 @@
+import { CLIP } from './clip.js';
 import { NUMBERS } from './numbers.js';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
 
-// --- opening: a viewfinder around every number, and the bar between game and stream
-$('.boxes').innerHTML = NUMBERS.map(({ box: [x, y, w, h] }, i) => {
+// --- opening: a viewfinder around every number, a tag with what Miru read, and the bar between game and stream
+const TAGGED = /^(timer|\w+Kills|(blue|red)Gold|\w+Turrets|\w+Kda)$/;
+$('.boxes').innerHTML = CLIP.map(({ id, box: [x, y, w, h] }, i) => {
   const l = Math.min(w, h) * 0.45;
   const [a, b, c, d] = [x - 5, y - 5, x + w + 5, y + h + 5];
-  return `<path style="--i:${i}" d="M${a} ${b + l}V${b}H${a + l}M${c - l} ${b}H${c}V${b + l}M${c} ${d - l}V${d}H${c - l}M${a + l} ${d}H${a}V${d - l}"/>`;
+  const path = `<path style="--i:${i}" d="M${a} ${b + l}V${b}H${a + l}M${c - l} ${b}H${c}V${b + l}M${c} ${d - l}V${d}H${c - l}M${a + l} ${d}H${a}V${d - l}"/>`;
+  if (!TAGGED.test(id)) return path;
+  // Under the numbers at the top, beside the players' own.
+  const side = id.endsWith('Kda') ? (id.startsWith('blue') ? 1 : -1) : 0;
+  const tw = side ? 78 : Math.max(w + 10, 34);
+  const tx = side ? (side > 0 ? c + 6 : a - 6 - tw) : x + w / 2 - tw / 2;
+  const ty = side ? y + h / 2 - 17 : d + 5;
+  return `${path}<g data-id="${id}"><rect x="${tx}" y="${ty}" width="${tw}" height="34"/><text x="${tx + tw / 2}" y="${ty + 28}" text-anchor="middle"></text></g>`;
 }).join('');
+const tags = CLIP.filter((c) => TAGGED.test(c.id)).map((c) => ({
+  ...c,
+  g: $(`[data-id=${c.id}]`),
+  text: $(`[data-id=${c.id}] text`),
+}));
+function tagsAt(seconds) {
+  for (const { reads, g, text } of tags) {
+    const now = reads.findLast(([at]) => at <= seconds + 0.02)?.[1] ?? reads[0][1];
+    if (text.textContent === now) continue;
+    const first = !text.textContent;
+    text.textContent = now;
+    if (first) continue;
+    g.classList.remove('new');
+    void g.getBBox();
+    g.classList.add('new');
+  }
+}
+tagsAt(0);
+
+// The clip holds both views in one picture, game above and stream below, so they can never drift apart.
+const clip = $('#clip');
+const views = [$('#game'), $('#stream')].map((c) => c.getContext('2d'));
+let lastTime = 0;
+function draw(time) {
+  const h = clip.videoHeight / 2;
+  views.forEach((v, i) => v.drawImage(clip, 0, h * i, clip.videoWidth, h, 0, 0, 1440, 900));
+  tagsAt(time);
+  // Starting over: the stream opens in lines again.
+  if (time < lastTime - 1) {
+    const after = $('.after');
+    after.classList.remove('again');
+    void after.offsetWidth;
+    after.classList.add('again');
+  }
+  lastTime = time;
+}
+const eachFrame = clip.requestVideoFrameCallback
+  ? (next) => clip.requestVideoFrameCallback((_, { mediaTime }) => next(mediaTime))
+  : (next) => requestAnimationFrame(() => next(clip.currentTime));
+(function loop() {
+  eachFrame((time) => {
+    if (clip.readyState >= 2) draw(time);
+    loop();
+  });
+})();
+
+const play = $('#play');
+const label = () => (play.textContent = clip.paused ? 'Play the video' : 'Pause the video');
+play.hidden = false;
+label();
+// Someone who asked for less motion or less data starts it themselves. Without a clip, the still pictures stay.
+let wanted =
+  !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+const start = () => clip.play().catch(() => {});
+clip.addEventListener('play', label);
+clip.addEventListener('pause', label);
+clip.addEventListener('error', () => (play.hidden = true));
+play.addEventListener('click', () => {
+  wanted = clip.paused;
+  if (wanted) start();
+  else clip.pause();
+});
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting && wanted) start();
+  else clip.pause();
+}).observe($('.stage'));
+
 const seam = $('.seam');
 seam.addEventListener('input', () => $('.stage').style.setProperty('--s', `${seam.value}%`));
 
