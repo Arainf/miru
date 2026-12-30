@@ -20,7 +20,7 @@ One 3D billboard of 40 three-sided slats carries the page: Miru's name, the game
 
 ## Online
 
-The page is served by Vercel from the `main` branch: every push updates it. The setup file is in this repository's releases, because it is too big for the page itself. The app's source code is not here.
+The page is served by Vercel from the `main` branch: every push updates it. Miru isn't out yet. Its setup file will be in this repository's releases, because it is too big for the page itself. The app's source code is not here.
 
 ## What is real
 
