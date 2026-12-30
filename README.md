@@ -1,11 +1,21 @@
 # Miru's landing page
 
-A plain website: no build step and nothing to install. It is separate from the app.
+A plain website: nothing to install to look at it or to change its words. It is separate from the app.
 
 - **Look at it:** double-click `start.bat` (needs Node), then open http://localhost:4600.
 - **Change words:** `index.html`. **Looks:** `style.css`. **Behaviour:** `main.js`.
+- **The moving page:** `board.css`, and `src/` for the 3D board and the scroll. After a change in `src/`, run `npm install` (once) and `npm run build` there; it writes `js/`, which belongs in git too.
 - **New model:** run `node tools/sync.mjs`. It copies the model and its code from `../mlbb-hud-reader` into `engine/`. Then update the numbers in the "Miru Focus" section by hand.
 - **New app version:** add the new setup file to a new release on GitHub, then change the link, version and size in the "Get Miru" section.
+
+## The board
+
+One 3D billboard of 40 three-sided slats carries the page: Miru's name, the game, the stream, the four match screens and Miru's name again. A slat turns like the ones in a stadium, and the lines are those of the logo.
+
+- `src/board.js` (Three.js) draws it. All slats are one draw call, and it only draws while it is in the window.
+- `src/stage.js` (GSAP) ties it to the scroll, and opens headings and pictures in lines.
+- `src/islands.jsx` has the three React Bits parts: the tape, the counting numbers and the button that leans to the pointer. Their license is in `js/react-bits-LICENSE.md`: fine to use in a website, not to sell or pass on by themselves.
+- Without WebGL 2 the page shows the flat opening with the slanted bar. With "reduce motion" on, nothing moves and none of `js/` is loaded.
 
 ## Online
 

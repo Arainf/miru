@@ -1,0 +1,440 @@
+/* The moving page: `moving` is set when motion is welcome, `three` when the 3D board can run as well. */
+#board,
+.flood,
+.beat,
+.plate {
+  display: none;
+}
+
+/* The tape is wider than the window. */
+body {
+  overflow-x: clip;
+}
+
+/* --- parts that open in lines */
+.moving [data-lines]:not(.opened) {
+  --open: 0%;
+  mask-image: repeating-linear-gradient(#000 0 calc(var(--open) / 14), transparent 0 calc(100% / 14));
+}
+
+/* --- what Miru reads, on two strips of tape */
+.tape {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+  padding: 1.2rem var(--edge);
+  background: var(--char);
+  color: var(--chalk);
+  font: 400 clamp(1.7rem, 3vw, 2.8rem) / 1.1 'Bebas Neue', sans-serif;
+}
+.tape:has(.lane-row) {
+  display: block;
+  height: 0;
+  padding: 0;
+  background: none;
+}
+.lane-box {
+  position: absolute;
+  top: -4.6rem;
+  left: -4vw;
+  width: 108vw;
+  padding-block: 0.55rem 0.3rem;
+  overflow: hidden;
+  background: var(--gold);
+  color: var(--ink);
+  transform: rotate(-1.7deg);
+}
+.tape :not(:first-child) > .lane-box,
+.lane-box:not(:first-child) {
+  top: -1rem;
+  background: var(--char);
+  color: var(--chalk);
+  transform: rotate(1.1deg);
+}
+.tape section {
+  position: static;
+  padding: 0;
+}
+.lane-row {
+  display: flex;
+  white-space: nowrap;
+}
+.read {
+  padding-right: 2.6rem;
+}
+.read::after {
+  content: '/';
+  padding-left: 2.6rem;
+  opacity: 0.45;
+}
+
+/* --- what is new */
+.fresh {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  background: var(--pink);
+}
+.fresh h2 {
+  align-self: start;
+  position: sticky;
+  top: 12vh;
+}
+.fresh ul {
+  display: grid;
+  gap: clamp(2.4rem, 5vw, 4.6rem);
+}
+.fresh h3 {
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  line-height: 0.92;
+}
+.fresh p {
+  max-width: 32em;
+  margin-top: 0.7rem;
+  font-size: clamp(1.06rem, 1.3vw, 1.28rem);
+}
+
+/* --- three: one board behind the page. Sections without it cover it. */
+.three {
+  background: #141311;
+}
+.three #board {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100lvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+.three .flood {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  height: 100lvh;
+  pointer-events: none;
+}
+.flood i {
+  --open: 0%;
+  position: absolute;
+  inset: 0;
+  mask-image: repeating-linear-gradient(#000 0 calc(var(--open) / 14), transparent 0 calc(100% / 14));
+}
+/* Line-up: both teams. The bar has the slant of the picture on the board. */
+.flood i:nth-child(1) {
+  background: linear-gradient(100deg, var(--gold) 0 52%, var(--char) 0 53.4%, var(--pink) 0);
+}
+.flood i:nth-child(2) {
+  background: #22211f;
+}
+.flood i:nth-child(3) {
+  background: var(--paper);
+}
+.flood i:nth-child(4) {
+  background: var(--gold);
+}
+.three .hero,
+.three main {
+  position: relative;
+  z-index: 2;
+}
+.three main > section,
+.three footer {
+  position: relative;
+  background-color: var(--chalk);
+}
+.three footer {
+  z-index: 2;
+  background: var(--paper);
+}
+.three .fool,
+.three .fresh {
+  background: var(--pink);
+}
+.three .rest {
+  background: var(--paper);
+}
+.three .model {
+  background: var(--char);
+}
+.three .doom {
+  background: #0a1410;
+}
+.three .flow,
+.three .get {
+  background: none;
+}
+
+/* the opening */
+.three .hero {
+  height: 440vh;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  color: var(--chalk);
+}
+.three .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  padding-inline: var(--edge);
+}
+.three .seen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.three .seen :is(input, figcaption) {
+  display: none;
+}
+.three .hero .first {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(2rem, 7vh, 4.6rem);
+  max-width: min(92vw, 46rem);
+}
+.three .hero h1 {
+  display: block;
+  padding: 0;
+  font-size: min(8.4vw, 13.4vh);
+  line-height: 0.84;
+}
+.three .hero h1 span {
+  display: block;
+  max-width: 5.4em;
+  padding: 0;
+}
+.three .hero h1 span + span {
+  color: var(--gold);
+}
+.three .pitch {
+  display: block;
+  padding: 1.5rem 0 0;
+}
+.three .pitch p {
+  max-width: 29em;
+}
+.three .actions {
+  padding: 1.4rem 0 0;
+}
+.three .hero .button {
+  color: var(--ink);
+}
+.three .hero .button::before {
+  background: var(--gold);
+}
+.three .hero .bar .button {
+  color: var(--ink);
+}
+.three .hero .bar .button::before {
+  background: var(--chalk);
+}
+@media (hover: hover) {
+  .three .hero .button:hover::before {
+    background: #ffc933;
+  }
+}
+.three .beat {
+  position: absolute;
+  bottom: clamp(2.4rem, 9vh, 6rem);
+  left: var(--edge);
+  display: block;
+  width: min(30rem, 88vw);
+  visibility: hidden;
+}
+.three .beat h2 {
+  font-size: min(6.6vw, 13vh);
+  line-height: 0.86;
+}
+.three .beat p {
+  max-width: min(23rem, 27vw);
+  margin-top: 1.1rem;
+  font-size: clamp(1.06rem, 1.3vw, 1.28rem);
+}
+.three #play {
+  position: absolute;
+  right: var(--edge);
+  bottom: 1.6rem;
+  text-shadow: 0 0 1rem #000a;
+}
+.moving:not(.three) #play,
+:root:not(.moving) #play {
+  margin-top: 0.6rem;
+}
+
+/* the four screens */
+.three .flow {
+  --tone: var(--chalk);
+  height: 560vh;
+  padding: 0;
+  color: var(--tone);
+}
+.three .flow[data-screen='0'],
+.three .flow[data-screen='2'],
+.three .flow[data-screen='3'] {
+  --tone: var(--ink);
+}
+.three .view,
+.three .steps img {
+  display: none;
+}
+.three .flow .first {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  width: min(36vw, 38rem);
+  translate: 0 -50%;
+}
+.three .flow .first h2 {
+  font-size: min(6.4vw, 13vh);
+}
+.three .turns {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  width: min(29vw, 27rem);
+  translate: 0 -50%;
+}
+.three .steps {
+  display: block;
+  margin: 0;
+}
+.three .steps button {
+  display: block;
+  color: inherit;
+  font-size: min(2.6vw, 2.3rem);
+  opacity: 0.5;
+  transition:
+    font-size 420ms var(--out),
+    opacity 200ms;
+}
+.three .steps span {
+  margin: 0;
+  padding: 0.12rem 0;
+  background: none !important;
+  color: inherit !important;
+}
+.three .steps button[aria-selected='true'] {
+  font-size: min(8.2vw, 15vh);
+  line-height: 0.86;
+  opacity: 1;
+}
+.three .steps button:hover {
+  opacity: 1;
+}
+.three .step {
+  min-height: 10em;
+}
+.three .step p {
+  animation: lines 480ms cubic-bezier(0.3, 0, 0.3, 1);
+  mask-image: repeating-linear-gradient(#000 0 calc(var(--open) / 8), transparent 0 calc(100% / 8));
+}
+
+/* the download */
+.three .get {
+  min-height: 100vh;
+  align-content: center;
+}
+.three .plate {
+  display: block;
+  width: min(100%, 44rem);
+  aspect-ratio: 16 / 10;
+  justify-self: end;
+}
+.three .get .offer {
+  grid-column: 1;
+}
+
+@media (max-width: 900px) {
+  .fresh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fresh h2 {
+    position: static;
+  }
+  .lane-box {
+    top: -3.4rem;
+  }
+  .three .hero {
+    height: 380vh;
+  }
+  .three .hero h1 {
+    font-size: min(15.6vw, 10vh);
+  }
+  .three .hero h1 span:last-child {
+    justify-self: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    clip-path: none;
+  }
+  .three .hero h1 span {
+    max-width: none;
+  }
+  .three .pitch {
+    padding-top: 0.9rem;
+  }
+  .three .beat h2 {
+    font-size: 15vw;
+  }
+  .three .beat p {
+    max-width: none;
+  }
+  .three #play {
+    bottom: 0.4rem;
+  }
+  /* The words stand on the board's reflection, which gets darker under them. */
+  .three .hero .pin::before {
+    content: '';
+    position: absolute;
+    inset: 34% 0 0;
+    background: linear-gradient(transparent, #141311 34%);
+  }
+  .three .hero .beat {
+    bottom: 11vh;
+  }
+  /* The seam lies flat here, so the words stay on one colour. */
+  .flood i:nth-child(1) {
+    background: linear-gradient(7deg, var(--gold) 0 50%, var(--char) 0 51.4%, var(--pink) 0);
+  }
+  .three .flow .first,
+  .three .turns {
+    top: auto;
+    bottom: 5vh;
+    width: calc(100vw - 2 * var(--edge));
+    translate: none;
+  }
+  .three .flow .first h2 {
+    font-size: 15vw;
+  }
+  .three .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+    align-items: baseline;
+  }
+  .three .steps button {
+    font-size: 1.5rem;
+  }
+  .three .steps button[aria-selected='true'] {
+    order: 9;
+    flex-basis: 100%;
+    font-size: 19vw;
+  }
+  .three .step {
+    min-height: 8.6em;
+  }
+  .three .plate {
+    justify-self: center;
+    width: 100%;
+  }
+}

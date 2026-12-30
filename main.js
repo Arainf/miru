@@ -3,6 +3,9 @@ import { NUMBERS } from './numbers.js';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
+const root = document.documentElement;
+/** The 3D board shows the clip; the flat page draws it on the two canvases under the slanted bar. */
+const inThree = () => root.classList.contains('three');
 
 // --- opening: a viewfinder around every number, a tag with what Miru read, and the bar between game and stream
 const TAGGED = /^(timer|\w+Kills|(blue|red)Gold|\w+Turrets|\w+Kda)$/;
@@ -59,7 +62,7 @@ const eachFrame = clip.requestVideoFrameCallback
   : (next) => requestAnimationFrame(() => next(clip.currentTime));
 (function loop() {
   eachFrame((time) => {
-    if (clip.readyState >= 2) draw(time);
+    if (clip.readyState >= 2 && !inThree()) draw(time);
     loop();
   });
 })();
@@ -81,6 +84,7 @@ play.addEventListener('click', () => {
   else clip.pause();
 });
 new IntersectionObserver(([e]) => {
+  if (inThree()) return;
   if (e.isIntersecting && wanted) start();
   else clip.pause();
 }).observe($('.stage'));
@@ -292,13 +296,14 @@ function choose(tab, animate = true) {
 }
 choose(tabs[0], false);
 tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => choose(tab));
+  tab.addEventListener('click', () => inThree() || choose(tab));
   tab.addEventListener('keydown', (e) => {
     const to = { ArrowRight: i + 1, ArrowLeft: i + 3, Home: 0, End: 3 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    tabs[to % 4].focus();
-    choose(tabs[to % 4]);
+    tabs[to % 4].focus({ preventScroll: true });
+    if (inThree()) tabs[to % 4].click();
+    else choose(tabs[to % 4]);
   });
 });
 
@@ -346,3 +351,21 @@ $('#again').addEventListener('click', () => {
   $('#kills').textContent = '6';
   $('.verdict').textContent = 'Send 7 once. Then send it again.';
 });
+
+// --- motion: the 3D board and the parts that open in lines. Without it, the page above is complete.
+if (root.classList.contains('moving')) {
+  const stage = import('./js/stage.js');
+  stage
+    .then(({ board }) =>
+      inThree() ? board({ CLIP, video: clip, choose, tabs, wantsVideo: () => wanted }) : null,
+    )
+    .catch((err) => {
+      console.error('The 3D board could not start, so the flat page shows.', err);
+      root.classList.remove('three');
+      if (wanted) start();
+    })
+    .then(() => stage)
+    .then(({ reveal }) => reveal())
+    .catch(() => root.classList.remove('moving'));
+  import('./js/islands.js').catch(console.error);
+}

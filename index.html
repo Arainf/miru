@@ -13,38 +13,71 @@
     <meta property="og:image" content="https://miru-eight-jet.vercel.app/img/share.jpg" />
     <meta property="og:url" content="https://miru-eight-jet.vercel.app/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f5b400" />
+    <meta name="theme-color" content="#141311" />
     <link rel="icon" href="img/miru-icon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/bebas-neue.otf" as="font" type="font/otf" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="board.css" />
+    <script>
+      // The 3D board needs WebGL 2, and nobody who asked for less motion gets it. Everyone else sees the flat page.
+      (() => {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm) return;
+        document.documentElement.classList.add('moving');
+        const gl = document.createElement('canvas').getContext('webgl2');
+        if (gl) document.documentElement.classList.add('three');
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      })();
+    </script>
     <script type="module" src="main.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the page</a>
 
-    <header class="hero" id="top">
-      <nav class="bar" aria-label="Main">
-        <a class="word" href="#top" aria-label="Miru, top of the page"></a>
-        <div class="links">
-          <a href="#try">Try the model</a>
-          <a href="#flow">Match screens</a>
-          <a href="#shows">Sample shows</a>
-          <a href="#questions">Questions</a>
-        </div>
-        <a class="button small" href="#get">Get Miru</a>
-      </nav>
+    <div class="flood" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <canvas id="board" aria-hidden="true"></canvas>
 
-      <h1><span>Miru watches the&nbsp;game.</span> <span>Your stream keeps&nbsp;score.</span></h1>
-      <div class="pitch">
-        <p>
-          A free Windows app for Mobile Legends broadcasts. It reads the match off your screen and
-          fills in your OBS overlays as the game is played.
-        </p>
-        <div class="actions">
-          <a class="button" href="#get">Get Miru for Windows</a>
-          <a class="text-link" href="#try">Try the model here</a>
+    <header class="hero" id="top">
+      <div class="pin">
+        <nav class="bar" aria-label="Main">
+          <a class="word" href="#top" aria-label="Miru, top of the page"></a>
+          <div class="links">
+            <a href="#try">Try the model</a>
+            <a href="#flow">Match screens</a>
+            <a href="#shows">Sample shows</a>
+            <a href="#questions">Questions</a>
+          </div>
+          <a class="button small" href="#get">Get Miru</a>
+        </nav>
+
+        <div class="first">
+          <h1><span>Miru watches the&nbsp;game.</span> <span>Your stream keeps&nbsp;score.</span></h1>
+          <div class="pitch">
+            <p>
+              A free Windows app for Mobile Legends broadcasts. It reads the match off your screen and
+              fills in your OBS overlays as the game is played.
+            </p>
+            <div class="actions">
+              <a class="button" href="#get">Get Miru for Windows</a>
+              <a class="text-link" href="#try">Try the model here</a>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <div class="beat beat-1">
+          <h2>It finds 39 numbers</h2>
+          <p>
+            Clock, kills, gold, turrets, lords, and the score, level and gold of all ten players. The
+            gold tags are what Miru read in this recording of a real match.
+          </p>
+        </div>
+        <div class="beat beat-2">
+          <h2>Then the board turns</h2>
+          <p>
+            Same second, same fight, now with your overlay. It follows Miru's reads, and nobody typed
+            a number. Team and player names are made up.
+          </p>
+        </div>
 
       <figure class="seen">
         <div class="stage">
@@ -88,15 +121,29 @@
             We ran a recording of a real match through Miru. The gold tags are its reads. The overlay
             follows them, and nobody typed a number. Team and player names are made up.
           </p>
-          <button class="text-link" id="play" hidden>Pause the video</button>
         </figcaption>
       </figure>
+        <button class="text-link" id="play" hidden>Pause the video</button>
+      </div>
     </header>
 
     <main id="main">
+      <ul class="tape" aria-label="What Miru reads">
+        <li>Clock</li>
+        <li>Team kills</li>
+        <li>Team gold</li>
+        <li>Turrets</li>
+        <li>Lords</li>
+        <li>K/D/A</li>
+        <li>Level</li>
+        <li>Player gold</li>
+        <li>Respawn timer</li>
+        <li>Spell cooldown</li>
+      </ul>
+
       <section class="try" id="try">
         <div class="intro">
-          <h2>Point at a number. Miru&nbsp;reads&nbsp;it.</h2>
+          <h2 data-lines>Point at a number. Miru&nbsp;reads&nbsp;it.</h2>
           <p>
             This is Miru Focus, the same model that runs inside the app. Here it runs in your browser.
             Drag a box around any number on the screen, or tap one.
@@ -132,14 +179,18 @@
       </section>
 
       <section class="flow" id="flow">
+        <div class="pin">
+        <div class="first">
         <h2>Four screens. One OBS&nbsp;source.</h2>
         <p class="lead">
           Add Miru to OBS once. It follows the match from line-up to results, in your two teams'
           colours.
         </p>
+        </div>
         <div class="view">
           <img src="img/lineup.webp" width="1600" height="900" alt="" loading="lazy" />
         </div>
+        <div class="turns">
         <div class="steps" role="tablist" aria-label="Match screens">
           <button role="tab" id="t1" aria-controls="step" data-img="lineup" data-alt="Line-up screen: Night Market against Paper Tigers, five players each with role and hero.">
             <img src="img/lineup.webp" width="1600" height="900" alt="" loading="lazy" /><span>Line-up</span>
@@ -169,11 +220,13 @@
             Choose the winner and the MVP, check the numbers, and the final board is up.
           </p>
         </div>
+        </div>
+        </div>
       </section>
 
       <section class="fool" id="checks">
         <div class="intro">
-          <h2>Now try to fool&nbsp;it.</h2>
+          <h2 data-lines>Now try to fool&nbsp;it.</h2>
           <p>
             Every model misreads sometimes. Before a number goes on stream, Miru asks if it is
             possible, then looks again. These are the app's real rules. Send a few reads and watch.
@@ -197,14 +250,14 @@
 
       <section class="cinc">
         <div class="intro">
-          <h2>Draw your own&nbsp;overlay</h2>
+          <h2 data-lines>Draw your own&nbsp;overlay</h2>
           <p>
             CinC is the editor inside Miru. Drag a layer, tie it to a live number, add a rule or a
             keyframe, and save. The overlay in OBS follows.
           </p>
         </div>
         <img
-          src="img/cinc.webp"
+          data-lines src="img/cinc.webp"
           width="2160"
           height="1350"
           loading="lazy"
@@ -221,7 +274,7 @@
           alt="The Doomsday overlay: a glowing green clock over ruins, with two teams' heroes and bans."
         />
         <div>
-          <h2>Or change the&nbsp;mood</h2>
+          <h2 data-lines>Or change the&nbsp;mood</h2>
           <p>
             Doomsday is the second finished look, built around one big clock. There are also 38
             overlays from False MLBB Overlay Tool V5 by FalseJL, for standings, schedules, player
@@ -232,32 +285,58 @@
 
       <section class="shows" id="shows">
         <div class="intro">
-          <h2>Three finals that never&nbsp;happened</h2>
+          <h2 data-lines>Three finals that never&nbsp;happened</h2>
           <p>
             We invented six teams to show what a night with Miru looks like. The teams are fiction.
             Every screen came straight out of the app.
           </p>
         </div>
         <article class="big">
-          <img src="img/show-market.webp" width="1600" height="900" loading="lazy" alt="After-draft screen in yellow and pink: hero line-ups with a rating for each team." />
+          <img data-lines src="img/show-market.webp" width="1600" height="900" loading="lazy" alt="After-draft screen in yellow and pink: hero line-ups with a rating for each team." />
           <h3>Night Market vs Paper Tigers</h3>
           <p>The after-draft screen compares both line-ups: damage, control, synergy and who counters whom.</p>
         </article>
         <article class="left">
-          <img src="img/tide-lineup.webp" width="1600" height="900" loading="lazy" alt="Line-up screen in teal and green with ten 3D heroes shoulder to shoulder." />
+          <img data-lines src="img/tide-lineup.webp" width="1600" height="900" loading="lazy" alt="Line-up screen in teal and green with ten 3D heroes shoulder to shoulder." />
           <h3>Low Tide vs Kuliglig</h3>
           <p>Give a team its colour and logo once. Every screen picks them up.</p>
         </article>
         <article class="right">
-          <img src="img/jeepney-results.webp" width="1600" height="900" loading="lazy" alt="Results screen in red: Jeepney Kings win, with the MVP and all ten players' stats." />
+          <img data-lines src="img/jeepney-results.webp" width="1600" height="900" loading="lazy" alt="Results screen in red: Jeepney Kings win, with the MVP and all ten players' stats." />
           <h3>Jeepney Kings vs Brownout</h3>
           <p>The results screen puts the MVP beside the numbers for all ten players.</p>
         </article>
       </section>
 
+      <section class="fresh" id="new">
+        <h2 data-lines>New in version&nbsp;1.3</h2>
+        <ul>
+          <li>
+            <h3>The Lord announces itself</h3>
+            <p>Miru watches both pits on the minimap. Lord and Turtle spawn notices go on stream by themselves.</p>
+          </li>
+          <li>
+            <h3>Kill streaks, ready to send</h3>
+            <p>First blood and streaks come up with the player's name. You press S, and only then viewers see it.</p>
+          </li>
+          <li>
+            <h3>Timers from the game itself</h3>
+            <p>Death and spell timers now follow the countdowns the game shows on each hero.</p>
+          </li>
+          <li>
+            <h3>1080p works</h3>
+            <p>All reading boxes are in place for 1920 × 1080, beside 2560 × 1600 and one phone size.</p>
+          </li>
+          <li>
+            <h3>Lighter on your PC</h3>
+            <p>Reading now uses a single processor thread, so more is left for the game and OBS.</p>
+          </li>
+        </ul>
+      </section>
+
       <section class="rest">
-        <h2>The rest of the crew's&nbsp;work</h2>
-        <img src="img/heroes.webp" width="1440" height="900" loading="lazy" alt="The hero gallery open on Aamon, with his story, ratings, counters and skins." />
+        <h2 data-lines>The rest of the crew's&nbsp;work</h2>
+        <img data-lines src="img/heroes.webp" width="1440" height="900" loading="lazy" alt="The hero gallery open on Aamon, with his story, ratings, counters and skins." />
         <dl>
           <div><dt>Control room</dt><dd>Turn overlays on and off, run the clock and save scenes to the number keys.</dd></div>
           <div><dt>Events</dt><dd>Set up matches, or bring a bracket in from Challonge and send results back.</dd></div>
@@ -272,10 +351,10 @@
 
       <section class="model" id="model">
         <div class="intro">
-          <h2>Miru Focus 0.2</h2>
+          <h2 data-lines>Miru Focus 0.2</h2>
           <p>
             Miru (見る) is Japanese for “to see”. Miru Focus does the seeing. It is our own model,
-            trained on 63,600 small pictures of Mobile Legends numbers. At 1.6 MB, it runs on your PC
+            trained on <span data-count>63,600</span> small pictures of Mobile Legends numbers. At 1.6&nbsp;MB, it runs on your PC
             without a cloud service.
           </p>
         </div>
@@ -299,8 +378,8 @@
           <table>
             <thead><tr><th scope="col">Pictures it had never seen</th><th scope="col">Version 0.1</th><th scope="col">Version 0.2</th></tr></thead>
             <tbody>
-              <tr><th scope="row">All 3,857</th><td>98.5%</td><td>99.1%</td></tr>
-              <tr><th scope="row">354 labelled by a person</th><td>97.5%</td><td>100%</td></tr>
+              <tr><th scope="row">All 3,857</th><td>98.5%</td><td><span data-count>99.1%</span></td></tr>
+              <tr><th scope="row">354 labelled by a person</th><td>97.5%</td><td><span data-count>100%</span></td></tr>
               <tr><th scope="row">29 respawn timers</th><td>0</td><td>All 29</td></tr>
             </tbody>
           </table>
@@ -322,8 +401,9 @@
 
       <section class="get" id="get">
         <h2>Get Miru</h2>
+        <div class="plate" aria-hidden="true"></div>
         <div class="offer">
-          <a class="button" href="https://github.com/Arainf/miru/releases/download/v1.3.0/Miru-Setup-1.3.0.exe">Download for Windows</a>
+          <span class="pull"><a class="button" href="https://github.com/Arainf/miru/releases/download/v1.3.0/Miru-Setup-1.3.0.exe">Download for Windows</a></span>
           <p>Free. Version 1.3.0, 149 MB, for 64-bit Windows 10 and 11.</p>
         </div>
         <ol>
@@ -342,7 +422,7 @@
           </details>
           <details>
             <summary>What else do I need?</summary>
-            <p>Chrome or Edge, OBS, and Mobile Legends on the same PC screen, for example in an emulator. The model learned from 2560 × 1600 spectator screens. For other sizes, you can move the reading boxes in Miru.</p>
+            <p>Chrome or Edge, OBS, and Mobile Legends on the same PC screen, for example in an emulator. Miru has ready profiles for spectator screens of 2560 × 1600 and 1920 × 1080. For other sizes, you can move the reading boxes in Miru.</p>
           </details>
           <details>
             <summary>Does Miru change anything in the game?</summary>
@@ -369,7 +449,8 @@
       <p>
         The tournament part is based on False MLBB Overlay Tool V5 by FalseJL. Mobile Legends: Bang
         Bang, its heroes and its art belong to Moonton. Miru is a fan-made tool, not made or approved
-        by Moonton. All teams and players on this page are fictional.
+        by Moonton. All teams and players on this page are fictional. Three moving parts of this page
+        are from React Bits by David Haz.
       </p>
     </footer>
   </body>
