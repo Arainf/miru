@@ -70,30 +70,242 @@ body {
   opacity: 0.45;
 }
 
+/* --- the gallery: one overlay on the big screen, the others on the wall under it */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 24vw, 25rem);
+  gap: clamp(1rem, 1.6vw, 1.6rem) clamp(1.4rem, 3vw, 3.4rem);
+  background: #141311;
+  color: var(--chalk);
+}
+.program {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--char);
+}
+.program img {
+  height: 100%;
+  object-fit: cover;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.about h2 {
+  color: var(--gold);
+  font-size: clamp(2.9rem, 6.2vw, 6.6rem);
+}
+.card {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+.card h3 {
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  line-height: 0.95;
+}
+.card .teams {
+  margin-top: 0.5rem;
+  color: #b9b6ae;
+}
+.card .detail {
+  min-height: 6.2em;
+  margin-top: 0.8rem;
+}
+.wall {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.4rem, 0.7vw, 0.8rem);
+}
+.wall a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  outline-offset: 3px;
+}
+.wall img {
+  opacity: 0.62;
+  transition:
+    opacity 180ms,
+    scale 420ms var(--out);
+}
+.wall a:hover img,
+.wall a:focus-visible img,
+.wall [aria-current] img {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .wall a:hover img {
+    scale: 1.05;
+  }
+}
+/* The one on air has the viewfinder Miru draws around a number. */
+.wall [aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --c: var(--gold) 0 0;
+  background:
+    linear-gradient(var(--c)) 0 0 / 1.5rem 4px,
+    linear-gradient(var(--c)) 0 0 / 4px 1.5rem,
+    linear-gradient(var(--c)) 100% 0 / 1.5rem 4px,
+    linear-gradient(var(--c)) 100% 0 / 4px 1.5rem,
+    linear-gradient(var(--c)) 0 100% / 1.5rem 4px,
+    linear-gradient(var(--c)) 0 100% / 4px 1.5rem,
+    linear-gradient(var(--c)) 100% 100% / 1.5rem 4px,
+    linear-gradient(var(--c)) 100% 100% / 4px 1.5rem;
+  background-repeat: no-repeat;
+}
+.note {
+  grid-column: 1 / -1;
+  max-width: 62em;
+  color: #b9b6ae;
+}
+
+/* A picture that turns to the next one, in the slats of the board. */
+.slats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1400px;
+  background: var(--char);
+}
+.slats i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+.slats b {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* --- features: the screen stays, the jobs pass by */
+.night {
+  background: var(--paper);
+}
+.jobs {
+  display: grid;
+  gap: clamp(3rem, 9vw, 5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.jobs h3 {
+  font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+  line-height: 0.88;
+}
+.jobs p {
+  max-width: 30em;
+  margin-top: 0.9rem;
+  font-size: clamp(1.06rem, 1.3vw, 1.28rem);
+}
+.jobs img {
+  margin-top: 1.4rem;
+}
+.monitor {
+  display: none;
+}
+@media (min-width: 901px) {
+  .moving .night {
+    overflow-x: clip;
+    padding-right: 0;
+  }
+  .moving .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+  }
+  .moving .jobs {
+    gap: 0;
+    margin: 0;
+  }
+  .moving .jobs article {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 78vh;
+    opacity: 0.22;
+    transition: opacity 300ms;
+  }
+  .moving .jobs article.on {
+    opacity: 1;
+  }
+  .moving .jobs img {
+    display: none;
+  }
+  .moving .monitor {
+    position: sticky;
+    top: calc(50vh - min(17.5vw, 38vh));
+    order: 2;
+    display: block;
+    align-self: start;
+    width: min(56vw, 121vh);
+    aspect-ratio: 16 / 10;
+    margin-right: clamp(1rem, 2vw, 2rem);
+    justify-self: end;
+  }
+  /* The slanted plate behind it runs out of the window. */
+  .moving .monitor::before {
+    content: '';
+    position: absolute;
+    inset: -7% -30vw -7% 9%;
+    background: var(--gold);
+    transform: skewX(var(--slant));
+  }
+  .moving .monitor img {
+    position: relative;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .moving .jobs article:first-child {
+    min-height: 88vh;
+  }
+}
+
 /* --- what is new */
 .fresh {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 6vw, 7rem);
   background: var(--pink);
 }
-.fresh h2 {
-  align-self: start;
-  position: sticky;
-  top: 12vh;
-}
 .fresh ul {
+  margin: clamp(2rem, 5vw, 4rem) calc(var(--edge) * -1) 0;
+}
+.fresh li {
+  --open: 0%;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: clamp(2.4rem, 5vw, 4.6rem);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 0.6rem clamp(1.5rem, 5vw, 6rem);
+  align-items: center;
+  padding: clamp(0.9rem, 1.5vw, 1.5rem) var(--edge);
+  transition:
+    --open 420ms var(--out),
+    color 200ms;
+}
+.fresh li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--char);
+  mask-image: repeating-linear-gradient(#000 0 calc(var(--open) / 7), transparent 0 calc(100% / 7));
 }
 .fresh h3 {
-  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
-  line-height: 0.92;
+  font-size: clamp(2.4rem, 5vw, 5.6rem);
+  line-height: 0.9;
 }
 .fresh p {
-  max-width: 32em;
-  margin-top: 0.7rem;
-  font-size: clamp(1.06rem, 1.3vw, 1.28rem);
+  max-width: 28em;
+  font-size: clamp(1.06rem, 1.25vw, 1.2rem);
+}
+@media (hover: hover) {
+  .fresh li:hover {
+    --open: 100%;
+    color: var(--chalk);
+  }
 }
 
 /* --- three: one board behind the page. Sections without it cover it. */
@@ -155,14 +367,14 @@ body {
 .three .fresh {
   background: var(--pink);
 }
-.three .rest {
+.three .gallery {
+  background: #141311;
+}
+.three .night {
   background: var(--paper);
 }
 .three .model {
   background: var(--char);
-}
-.three .doom {
-  background: #0a1410;
 }
 .three .flow,
 .three .get {
@@ -355,11 +567,31 @@ body {
 }
 
 @media (max-width: 900px) {
-  .fresh {
+  .fresh li {
     grid-template-columns: minmax(0, 1fr);
   }
-  .fresh h2 {
-    position: static;
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about {
+    display: contents;
+  }
+  .about h2 {
+    order: -2;
+  }
+  .program {
+    order: -1;
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .card {
+    margin: 0;
+    padding: 0;
+  }
+  #tour {
+    justify-self: start;
+  }
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .lane-box {
     top: -3.4rem;

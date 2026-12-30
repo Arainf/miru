@@ -44,7 +44,8 @@
           <div class="links">
             <a href="#try">Try the model</a>
             <a href="#flow">Match screens</a>
-            <a href="#shows">Sample shows</a>
+            <a href="#gallery">Overlays</a>
+            <a href="#night">Features</a>
             <a href="#questions">Questions</a>
           </div>
           <a class="button small" href="#get">Get Miru</a>
@@ -248,64 +249,135 @@
         </div>
       </section>
 
-      <section class="cinc">
-        <div class="intro">
-          <h2 data-lines>Draw your own&nbsp;overlay</h2>
-          <p>
-            CinC is the editor inside Miru. Drag a layer, tie it to a live number, add a rule or a
-            keyframe, and save. The overlay in OBS follows.
-          </p>
+      <section class="gallery" id="gallery">
+        <div class="program">
+          <img src="img/wall/after.webp" width="1600" height="900" loading="lazy" alt="After the draft, Jeepney Kings against Brownout" />
         </div>
-        <img
-          data-lines src="img/cinc.webp"
-          width="2160"
-          height="1350"
-          loading="lazy"
-          alt="The CinC editor: a list of layers on the left, a red and black scoreboard design in the middle, theme colours on the right."
-        />
+        <div class="about">
+          <h2 data-lines>Put one on&nbsp;air</h2>
+          <div class="card">
+            <h3>After the draft</h3>
+            <p class="teams">Jeepney Kings against Brownout</p>
+            <p class="detail">Both line-ups face each other. Their ratings for damage, control and synergy lie on the floor between them.</p>
+          </div>
+          <button class="text-link" id="tour" hidden>Stop the tour</button>
+        </div>
+        <ul class="wall">
+            <li>
+              <a href="img/wall/after.webp" data-title="After the draft" data-teams="Jeepney Kings against Brownout" data-text="Both line-ups face each other. Their ratings for damage, control and synergy lie on the floor between them." aria-current="true">
+                <img src="img/wall/after-s.webp" width="400" height="225" alt="After the draft, Jeepney Kings against Brownout" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/lineup.webp" data-title="Line-up" data-teams="Jeepney Kings against Brownout" data-text="Ten players with their role and hero, in both teams' colours.">
+                <img src="img/wall/lineup-s.webp" width="400" height="225" alt="Line-up, Jeepney Kings against Brownout" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/draft.webp" data-title="Draft" data-teams="Low Tide against Kuliglig" data-text="Every pick drops onto its team’s stage. The bans wait below, and the clock runs in between.">
+                <img src="img/wall/draft-s.webp" width="400" height="225" alt="Draft, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/draft-3d.webp" data-title="Draft with 3D heroes" data-teams="Night Market against Paper Tigers" data-text="Give Miru a 3D file for a hero, and the hero stands on the stage in person.">
+                <img src="img/wall/draft-3d-s.webp" width="400" height="225" alt="Draft with 3D heroes, Night Market against Paper Tigers" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/lineup-2.webp" data-title="Line-up" data-teams="Low Tide against Kuliglig" data-text="The same screen with two other teams. You set a colour and a logo once.">
+                <img src="img/wall/lineup-2-s.webp" width="400" height="225" alt="Line-up, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/after-2.webp" data-title="After the draft" data-teams="Low Tide against Kuliglig" data-text="Miru works out who counters whom, from the win rates of the heroes.">
+                <img src="img/wall/after-2-s.webp" width="400" height="225" alt="After the draft, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/game.webp" data-title="In game" data-teams="Low Tide against Kuliglig" data-text="Score, gold, levels, health and spells, read from your screen while the match runs.">
+                <img src="img/wall/game-s.webp" width="400" height="225" alt="In game, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/blood.webp" data-title="First blood" data-teams="Low Tide against Kuliglig" data-text="The notice brings the player’s hero and name with it.">
+                <img src="img/wall/blood-s.webp" width="400" height="225" alt="First blood, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/savage.webp" data-title="Savage" data-teams="Low Tide against Kuliglig" data-text="Five kills in a row get their own banner in the team’s colour.">
+                <img src="img/wall/savage-s.webp" width="400" height="225" alt="Savage, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/level.webp" data-title="First to level 15" data-teams="Jeepney Kings against Brownout" data-text="Miru notices the first player at level 15 by itself.">
+                <img src="img/wall/level-s.webp" width="400" height="225" alt="First to level 15, Jeepney Kings against Brownout" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/wipeout.webp" data-title="Wipeout" data-teams="Night Market against Paper Tigers" data-text="All five are down, and the banner takes the place of the fallen team.">
+                <img src="img/wall/wipeout-s.webp" width="400" height="225" alt="Wipeout, Night Market against Paper Tigers" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/results.webp" data-title="Results" data-teams="Low Tide against Kuliglig" data-text="The winner, the MVP and the numbers of all ten players.">
+                <img src="img/wall/results-s.webp" width="400" height="225" alt="Results, Low Tide against Kuliglig" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/standings.webp" data-title="Standings" data-teams="Barangay Cup" data-text="The table of the whole event, from FalseJL’s tool inside Miru.">
+                <img src="img/wall/standings-s.webp" width="400" height="225" alt="Standings, Barangay Cup" loading="lazy" />
+              </a>
+            </li>
+            <li>
+              <a href="img/wall/matches.webp" data-title="Matches" data-teams="Barangay Cup" data-text="Every result so far, from FalseJL’s tool inside Miru.">
+                <img src="img/wall/matches-s.webp" width="400" height="225" alt="Matches, Barangay Cup" loading="lazy" />
+              </a>
+            </li>
+        </ul>
+        <p class="note">
+          Straight out of Miru 1.3. The teams, players and event are invented. 3D heroes are files you
+          add; without one, Miru shows the hero's picture. Another 38 overlays from False MLBB Overlay
+          Tool V5 by FalseJL come with it.
+        </p>
       </section>
 
-      <section class="doom">
-        <img
-          src="img/doomsday.webp"
-          width="1920"
-          height="1080"
-          loading="lazy"
-          alt="The Doomsday overlay: a glowing green clock over ruins, with two teams' heroes and bans."
-        />
-        <div>
-          <h2 data-lines>Or change the&nbsp;mood</h2>
-          <p>
-            Doomsday is the second finished look, built around one big clock. There are also 38
-            overlays from False MLBB Overlay Tool V5 by FalseJL, for standings, schedules, player
-            cards and more.
-          </p>
+      <section class="night" id="night">
+        <h2 data-lines>One app for the whole&nbsp;night</h2>
+        <div class="desk">
+          <div class="monitor" aria-hidden="true"><img src="img/app/controls.webp" width="1600" height="1000" alt="" loading="lazy" /></div>
+          <div class="jobs">
+          <article data-img="controls">
+            <h3>Run the show</h3>
+            <p>The control room has every overlay on one page, with the stream beside it. Save scenes and take them with the number keys.</p>
+            <img src="img/app/controls.webp" width="1600" height="1000" loading="lazy" alt="Miru’s control room: the line-up on stream, the match score, four scenes and messages for the casters." />
+          </article>
+          <article data-img="match">
+            <h3>Call the draft</h3>
+            <p>Lock in picks and bans as they happen. The order, the clock and the overlay follow along.</p>
+            <img src="img/app/match.webp" width="1600" height="1000" loading="lazy" alt="Match control during ban and pick: both teams, their picks, and a grid of heroes to choose from." />
+          </article>
+          <article data-img="cinc">
+            <h3>Draw your own overlay</h3>
+            <p>CinC is the editor inside Miru. Tie any layer to a live number, add a rule or a keyframe, and try it over a real game before viewers see it.</p>
+            <img src="img/app/cinc.webp" width="1600" height="1000" loading="lazy" alt="The CinC editor previewing a red and black scoreboard over a match." />
+          </article>
+          <article data-img="events">
+            <h3>Plan the event</h3>
+            <p>Make a bracket or a round robin from your teams, or bring one in from Challonge and send the results back.</p>
+            <img src="img/app/events.webp" width="1600" height="1000" loading="lazy" alt="The events page with a schedule of six invented teams." />
+          </article>
+          <article data-img="teams">
+            <h3>Enter teams once</h3>
+            <p>Names, logos, photos and colours go to every overlay. Send them to another Miru as one file.</p>
+            <img src="img/app/teams.webp" width="1600" height="1000" loading="lazy" alt="The teams page with six invented teams in their colours." />
+          </article>
+          <article data-img="heroes">
+            <h3>Know every hero</h3>
+            <p>Skills, counters and win rates for 134 heroes. One button puts a hero on stream.</p>
+            <img src="img/app/heroes.webp" width="1600" height="1000" loading="lazy" alt="The hero gallery open on Aamon, with ratings, counters and skins." />
+          </article>
+          </div>
         </div>
-      </section>
-
-      <section class="shows" id="shows">
-        <div class="intro">
-          <h2 data-lines>Three finals that never&nbsp;happened</h2>
-          <p>
-            We invented six teams to show what a night with Miru looks like. The teams are fiction.
-            Every screen came straight out of the app.
-          </p>
-        </div>
-        <article class="big">
-          <img data-lines src="img/show-market.webp" width="1600" height="900" loading="lazy" alt="After-draft screen in yellow and pink: hero line-ups with a rating for each team." />
-          <h3>Night Market vs Paper Tigers</h3>
-          <p>The after-draft screen compares both line-ups: damage, control, synergy and who counters whom.</p>
-        </article>
-        <article class="left">
-          <img data-lines src="img/tide-lineup.webp" width="1600" height="900" loading="lazy" alt="Line-up screen in teal and green with ten 3D heroes shoulder to shoulder." />
-          <h3>Low Tide vs Kuliglig</h3>
-          <p>Give a team its colour and logo once. Every screen picks them up.</p>
-        </article>
-        <article class="right">
-          <img data-lines src="img/jeepney-results.webp" width="1600" height="900" loading="lazy" alt="Results screen in red: Jeepney Kings win, with the MVP and all ten players' stats." />
-          <h3>Jeepney Kings vs Brownout</h3>
-          <p>The results screen puts the MVP beside the numbers for all ten players.</p>
-        </article>
       </section>
 
       <section class="fresh" id="new">
@@ -332,21 +404,6 @@
             <p>Reading now uses a single processor thread, so more is left for the game and OBS.</p>
           </li>
         </ul>
-      </section>
-
-      <section class="rest">
-        <h2 data-lines>The rest of the crew's&nbsp;work</h2>
-        <img data-lines src="img/heroes.webp" width="1440" height="900" loading="lazy" alt="The hero gallery open on Aamon, with his story, ratings, counters and skins." />
-        <dl>
-          <div><dt>Control room</dt><dd>Turn overlays on and off, run the clock and save scenes to the number keys.</dd></div>
-          <div><dt>Events</dt><dd>Set up matches, or bring a bracket in from Challonge and send results back.</dd></div>
-          <div><dt>Teams and players</dt><dd>Enter names, logos, photos and colours once for every overlay.</dd></div>
-          <div><dt>Hero gallery</dt><dd>Skills, counters and win rates for 134 heroes, ready to show on stream.</dd></div>
-          <div><dt>Results from a phone</dt><dd>Read a finished match from an Android phone by USB, then check it.</dd></div>
-          <div><dt>Cross-checks</dt><dd>Compare player kills and gold with the team totals during the game.</dd></div>
-          <div><dt>Shared files</dt><dd>Send teams or a whole overlay theme to another Miru as one file.</dd></div>
-          <div><dt>Runs in the background</dt><dd>Close the page by mistake and your overlays stay up.</dd></div>
-        </dl>
       </section>
 
       <section class="model" id="model">

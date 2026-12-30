@@ -307,6 +307,48 @@ tabs.forEach((tab, i) => {
   });
 });
 
+// --- the gallery: a press puts an overlay on the big screen; until then a tour shows them in turn
+/** Changes a picture. With motion on, js/stage.js replaces this by a turn in slats. */
+let turn = (img, src) => (img.src = src);
+const program = $('.program img');
+const wall = $$('.wall a');
+let onAir = 0;
+function putOnAir(i) {
+  if (i === onAir) return;
+  wall[onAir].removeAttribute('aria-current');
+  onAir = i;
+  const { href, dataset } = wall[i];
+  wall[i].setAttribute('aria-current', 'true');
+  program.alt = `${dataset.title}, ${dataset.teams}`;
+  $('.card h3').textContent = dataset.title;
+  $('.card .teams').textContent = dataset.teams;
+  $('.card .detail').textContent = dataset.text;
+  turn(program, href);
+}
+const tour = $('#tour');
+let touring = null;
+const stopTour = () => {
+  clearInterval(touring);
+  touring = null;
+  tour.textContent = 'Start the tour';
+};
+const startTour = () => {
+  clearInterval(touring);
+  touring = setInterval(() => galleryInView && putOnAir((onAir + 1) % wall.length), 4200);
+  tour.textContent = 'Stop the tour';
+};
+let galleryInView = false;
+new IntersectionObserver(([e]) => (galleryInView = e.isIntersecting), { threshold: 0.4 }).observe($('.program'));
+wall.forEach((a, i) =>
+  a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    stopTour();
+    putOnAir(i);
+  }),
+);
+tour.addEventListener('click', () => (touring ? stopTour() : startTour()));
+
 // --- the checks, with the app's own code and its normal settings
 const RULES = { agree: 2, minConfidence: 0.85, maxKillJump: 5, staleMs: 5000 };
 let state = null;
@@ -365,7 +407,12 @@ if (root.classList.contains('moving')) {
       if (wanted) start();
     })
     .then(() => stage)
-    .then(({ reveal }) => reveal())
+    .then(({ reveal, turnPicture }) => {
+      turn = turnPicture;
+      tour.hidden = false;
+      startTour();
+      reveal();
+    })
     .catch(() => root.classList.remove('moving'));
   import('./js/islands.js').catch(console.error);
 }

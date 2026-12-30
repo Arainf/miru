@@ -630,90 +630,6 @@ main > section {
   font-size: 1.15rem;
 }
 
-/* --- editor */
-.cinc {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: center;
-  padding-right: 0 !important;
-}
-.cinc h2 {
-  font-size: clamp(2.9rem, 5.4vw, 5.4rem);
-}
-
-/* --- doomsday */
-.doom {
-  position: relative;
-  padding: 0 !important;
-  background: #0a1410;
-  color: var(--chalk);
-}
-.doom div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem 5vw;
-  align-items: center;
-  padding: clamp(1.6rem, 3.4vw, 3rem) var(--edge) clamp(2.5rem, 5vw, 4.5rem);
-}
-.doom p {
-  max-width: 36em;
-}
-
-/* --- sample shows */
-.shows {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 2vw, 2rem);
-}
-.shows .intro {
-  grid-column: 1 / -1;
-}
-.shows h3 {
-  margin-top: 1rem;
-}
-.shows article p {
-  max-width: 34em;
-  margin-top: 0.35rem;
-}
-.big {
-  grid-column: 1 / -1;
-}
-.left {
-  grid-column: 1 / 8;
-}
-.right {
-  grid-column: 8 / -1;
-  align-self: end;
-}
-
-/* --- everything else */
-.rest {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  background: var(--paper);
-}
-.rest h2 {
-  grid-column: 1 / -1;
-}
-.rest img {
-  position: sticky;
-  top: 2rem;
-}
-.rest dl {
-  display: grid;
-  gap: 1.5rem;
-}
-.rest dl div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 0.2rem 1.4rem;
-}
-.rest dt {
-  font: 400 clamp(1.6rem, 2.1vw, 2rem) / 1 'Bebas Neue', sans-serif;
-}
-
 /* --- model */
 .model {
   display: grid;
@@ -858,9 +774,6 @@ footer p {
   .pitch,
   .bench,
   .fool,
-  .cinc,
-  .doom div,
-  .rest,
   .model,
   .get,
   .questions {
@@ -917,23 +830,6 @@ footer p {
   }
   .screen canvas {
     width: 100%;
-  }
-  .cinc {
-    padding-right: var(--edge) !important;
-  }
-  .cinc img {
-    width: calc(100% + var(--edge));
-    max-width: none;
-  }
-  .left,
-  .right {
-    grid-column: 1 / -1;
-  }
-  .rest img {
-    position: static;
-  }
-  .rest dl div {
-    grid-template-columns: 1fr;
   }
   .reads ul {
     grid-template-columns: 1fr 1fr;

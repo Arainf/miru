@@ -31,22 +31,76 @@ export function reveal() {
         onComplete: () => el.classList.add('opened'),
       },
     );
-  gsap.fromTo(
-    '.doom img',
-    { clipPath: 'inset(18% 24% 18% 24%)', scale: 1.18 },
+  // The feature that is being read decides what the screen beside it shows.
+  const monitor = $('.monitor img');
+  const jobs = $$('.jobs article');
+  let shown = 0;
+  jobs[0].classList.add('on');
+  jobs.forEach((job, i) =>
+    ScrollTrigger.create({
+      trigger: job,
+      start: 'top 50%',
+      end: 'bottom 50%',
+      onToggle: ({ isActive }) => {
+        if (!isActive || i === shown) return;
+        jobs[shown].classList.remove('on');
+        job.classList.add('on');
+        shown = i;
+        if (monitor.offsetParent) turnPicture(monitor, `img/app/${job.dataset.img}.webp`);
+      },
+    }),
+  );
+}
+
+const SLATS = 14;
+const running = new WeakMap();
+/** Turns a picture to another one, slat by slat from the top. The picture's box must be positioned. */
+export async function turnPicture(img, src) {
+  running.get(img)?.();
+  const from = img.currentSrc || img.src;
+  let current = true;
+  running.set(img, () => (current = false));
+  const next = new Image();
+  next.src = src;
+  await next.decode().catch(() => {});
+  if (!current) return;
+  const box = img.parentElement;
+  const style = getComputedStyle(img);
+  const h = box.clientHeight / SLATS;
+  // The same crop as `object-fit: cover` gives the picture.
+  const ratio = next.naturalWidth / next.naturalHeight || 16 / 9;
+  const w = Math.max(box.clientWidth, box.clientHeight * ratio);
+  const x = style.objectPosition.startsWith('0') ? 0 : (box.clientWidth - w) / 2;
+  const slats = Object.assign(document.createElement('div'), { className: 'slats' });
+  for (let i = 0; i < SLATS; i++) {
+    const slat = document.createElement('i');
+    slat.style.cssText = `top:${i * h}px;height:${h + 0.6}px`;
+    for (const [url, turn] of [[from, ''], [src, 'rotateX(90deg) ']]) {
+      const face = document.createElement('b');
+      face.style.cssText = `background:url("${url}") ${x}px ${-i * h}px / ${w}px auto;transform:${turn}translateZ(${h / 2}px)`;
+      slat.append(face);
+    }
+    slats.append(slat);
+  }
+  box.append(slats);
+  img.src = src;
+  const motion = gsap.fromTo(
+    slats.children,
+    { z: -h / 2, rotateX: 0 },
     {
-      clipPath: 'inset(0% 0% 0% 0%)',
-      scale: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: '.doom', start: 'top 85%', end: 'top 5%', scrub: 0.5 },
+      z: -h / 2,
+      rotateX: -90,
+      duration: 0.62,
+      stagger: 0.034,
+      ease: 'power2.inOut',
+      onComplete: () => slats.remove(),
     },
   );
-  for (const el of $$('.shows article'))
-    gsap.fromTo(
-      el,
-      { y: 90 },
-      { y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 35%', scrub: 0.5 } },
-    );
+  running.set(img, () => {
+    current = false;
+    motion.kill();
+    slats.remove();
+  });
 }
 
 // --- the reads: a viewfinder around every number, and a tag with what Miru read
